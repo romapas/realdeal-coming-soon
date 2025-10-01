@@ -21,15 +21,39 @@
       height: auto;
       margin-bottom: 24px;
     }
-    h1 {
-      font-size: 1.5rem;
-      line-height: 1.2;
+    .footer {
+      display: flex;
+      align-items: center;
+      gap: 12px; /* space between text and icon */
+      font-size: 1rem;
+      color: #ccc; /* soft gray */
     }
+    .footer a {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #ccc;
+    }
+   .footer img {
+  height: 1.5em;          /* same as text height */
+  width: auto;
+  display: inline-block;
+  vertical-align: middle; /* aligns to text midline */
+  transform: translateY(10px); /* fine-tune */
+}
+
   </style>
 </head>
 <body>
   <img src="https://i.postimg.cc/TwFSv0Dx/realdealcomingsoonpage.jpg" alt="RealDeal Coming Soon" />
-  <h1>RealDeal — Coming Soon</h1>
+  
+  <div class="footer">
+     <span>RealDeal — Coming Soon —</span>
+  <a href="https://www.linkedin.com/in/roma-pas-77b04736/" target="_blank" aria-label="LinkedIn">
+    <img src="https://i.postimg.cc/yNBzz2W8/linkedinroundwhite.png" alt="">
+  </a>
+  </div>
 </body>
 </html>
+
 

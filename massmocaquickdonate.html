@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Mass MoCA × RealDeal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ===== PAGE ===== */
+.page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: url("masslanding1.jpg") center top / cover no-repeat;
+}
+
+/* ===== RED DOT — ART DIRECTABLE ===== */
+.realdeal-dot {
+  --size: 23px;
+  --x: 1945px; /* YOUR X */
+  --y: 15px;   /* YOUR Y */
+
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #e71a1a;
+  cursor: pointer;
+  z-index: 10;
+
+  animation: glow 2.4s ease-in-out infinite;
+}
+
+/* glow */
+@keyframes glow {
+  0% {
+    box-shadow:
+      0 0 6px #e71a1a,
+      0 0 14px #e71a1a;
+  }
+  50% {
+    box-shadow:
+      0 0 12px #e71a1a,
+      0 0 28px #e71a1a;
+  }
+  100% {
+    box-shadow:
+      0 0 6px #e71a1a,
+      0 0 14px #e71a1a;
+  }
+}
+
+/* click / mobile */
+.realdeal-dot:active {
+  background: #ff2a2a;
+}
+
+/* ===== FORM ===== */
+.form {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+/* ===== CARD ===== */
+.card {
+  --bg-opacity: 0.35; /* <<< opacity bg card */
+
+  width: 420px;
+  max-width: calc(100% - 32px);
+  padding: 28px 26px 32px;
+  border-radius: 18px;
+
+  background-color: rgba(15, 15, 15, var(--bg-opacity));
+  border: 2px solid #e71a1a;
+  box-shadow: 0 0 32px #e71a1a;
+
+  text-align: center;
+  color: #ffffff;
+}
+
+/* TEXT */
+.card h1 {
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  margin: 0 0 6px;
+}
+
+.card .sub {
+  font-size: 13px;
+  margin-bottom: 26px;
+  opacity: 0.9;
+}
+
+/* AMOUNTS */
+.gifts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.gift {
+  height: 52px;
+  border-radius: 26px;
+  border: 2px solid #e71a1a;
+  background: transparent;
+  color: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.gift:hover {
+  background: rgba(231,26,26,0.25);
+}
+
+.gift:active {
+  background: #e71a1a;
+}
+
+.footer {
+  font-size: 12px;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+  <div class="realdeal-dot" onclick="openForm()"></div>
+</div>
+
+<div class="form" id="form" onclick="closeForm(event)">
+  <div class="card">
+    <h1>ALL YOU NEED IS ART!</h1>
+    <div class="sub">Quick gift. No account required.</div>
+
+    <div class="gifts">
+  <button class="gift" onclick="go(10)">$10</button>
+  <button class="gift" onclick="go(20)">$20</button>
+  <button class="gift" onclick="go(50)">$50</button>
+  <button class="gift" onclick="go(100)">$100</button>
+  <button class="gift" onclick="go(150)">$150</button>
+  <button class="gift" onclick="go(200)">$200</button>
+</div>
+
+
+    <div class="footer">Secure payment via Stripe</div>
+  </div>
+</div>
+
+<script>
+function openForm() {
+  document.getElementById('form').style.display = 'flex';
+}
+
+function closeForm(e) {
+  if (e.target.id === 'form') {
+    document.getElementById('form').style.display = 'none';
+  }
+}
+
+/* ---- STRIPE LINKS (GLOBAL) ---- */
+const links = {
+  10:  "https://buy.stripe.com/test_6oU5kD2sY3XLekRdchcZa01",
+  20:  "https://buy.stripe.com/test_cNieVd3x279X3GdeglcZa02",
+  50:  "https://buy.stripe.com/test_3cI28r6Jebqd2C9fkpcZa03",
+  100: "https://buy.stripe.com/test_00w4gzc3yeCpa4B1tzcZa04",
+  150: "https://buy.stripe.com/test_dRm00jc3yeCpccJa05cZa05",
+  200: "https://buy.stripe.com/test_cNi9AT5Fa9i5a4B1tzcZa06"
+};
+
+function go(amount) {
+  window.location.href = links[amount];
+}
+</script>
+
+</body>
+</html>
